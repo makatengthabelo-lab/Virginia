@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virginia Firm</title>
+</head>
+<body style="margin:0; font-family:Arial, sans-serif; background:#f4f6f9;">
+
+<!-- HEADER / NAVBAR -->
+<header style="background:#0a3d62; color:white; padding:15px 20px; display:flex; justify-content:space-between; align-items:center;">
+    <div class="logo" style="font-size:24px; font-weight:bold;"><h1>Virginia Firm</h1></div>
+    <nav>
+        <a href="index.html" style="color:white; margin:0 10px;">Home</a>
+        <a href="about.html" style="color:white; margin:0 10px;">About</a>
+        <a href="services.html" style="color:white; margin:0 10px;">Loans</a>
+        <a href="savings.html" style="color:white; margin:0 10px;">Savings</a>
+        <a href="dashboard.html" style="color:white; margin:0 10px;">Dashboard</a>
+        <a href="contact.html" style="color:white; margin:0 10px;">Contact</a>
+        <a href="login.html" style="color:white; margin:0 10px;">Login</a>
+        <a href="investment.html" style="color:white;margin:10px;">Investments</a>
+    </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero" style="text-align:center; padding:60px 20px; background:#1dd1a1; color:white;">
+    <h1 style="font-size:48px; margin-bottom:10px;">Future of Smart Finance</h1>
+    <p style="font-size:20px; margin-bottom:20px;">Loans • Savings • Investments • AI Finance</p>
+    <button style="padding:12px 25px; font-size:16px; background:#0a3d62; color:white; border:none; border-radius:5px; cursor:pointer;" onclick="goToServices()">Explore Services</button>
+</section>
+
+<!-- STATS SECTION -->
+<section class="stats" style="display:flex; justify-content:center; gap:40px; padding:40px 20px; text-align:center; background:white;">
+    <div>
+        <h2 style="font-size:36px; color:#0a3d62;">10K+</h2>
+        <p>Clients</p>
+    </div>
+    <div>
+        <h2 style="font-size:36px; color:#0a3d62;">M5M+</h2>
+        <p>Loans Issued</p>
+    </div>
+    <div>
+        <h2 style="font-size:36px; color:#0a3d62;">95%</h2>
+        <p>Approval Rate</p>
+    </div>
+</section>
+
+<!-- CARDS SECTION -->
+<section class="cards" style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px; padding:40px 20px;">
+    <div class="card" style="background:white; padding:30px; width:250px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+        <h3>Micro Loans</h3>
+        <p>Quick loans for entrepreneurs & youth.</p>
+        <button style="padding:10px 20px; background:#1dd1a1; color:white; border:none; border-radius:5px; cursor:pointer;" onclick="goToServices()">Apply</button>
+    </div>
+
+    <div class="card" style="background:white; padding:30px; width:250px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+        <h3>Savings Plans</h3>
+        <p>Earn up to 40% returns annually.</p>
+        <button style="padding:10px 20px; background:#1dd1a1; color:white; border:none; border-radius:5px; cursor:pointer;" onclick="goToSavings()">Start Saving</button>
+    </div>
+
+    <div class="card" style="background:white; padding:30px; width:250px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); text-align:center;">
+        <h3>Investments</h3>
+        <p>AI-powered portfolio growth.</p>
+        <button style="padding:10px 20px; background:#888; color:white; border:none; border-radius:5px;" disabled>Coming Soon</button>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta" style="text-align:center; padding:50px 20px; background:#0a3d62; color:white;">
+    <h2 style="font-size:32px;">Join Virginia Firm Today</h2>
+    <p style="font-size:18px; margin-bottom:20px;">Secure your financial future now.</p>
+    <button style="padding:12px 25px; background:#1dd1a1; color:white; border:none; border-radius:5px; font-size:16px; cursor:pointer;" onclick="goToLogin()">Get Started</button>
+</section>
+
+<!-- FOOTER -->
+<footer style="background:#222; color:white; text-align:center; padding:15px;">
+    <p>© 2026 Virginia Firm</p>
+</footer>
+
+<script>
+    // Example JS functions for button actions
+    function goToServices() { window.location.href = "services.html"; }
+    function goToSavings() { window.location.href = "savings.html"; }
+    function goToLogin() { window.location.href = "login.html"; }
+</script>
+
+</body>
+</html>

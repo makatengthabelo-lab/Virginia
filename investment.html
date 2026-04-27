@@ -1,0 +1,720 @@
+Here is an upgraded HTML document that includes the requested navigation bar and smart investment features for the Virginia Firm platform.
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Virginia Firm | Smart Investment Hub</title>
+    <!-- Internal CSS - Fully self-contained, modern design with premium navigation bar -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: #f4f7fc;
+            color: #1a2a3f;
+            padding-bottom: 2rem;
+        }
+
+        /* ========== VIRGINIA FIRM NAVIGATION BAR (as requested) ========== */
+        .virginia-nav {
+            background: #0a3d62;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .virginia-nav h1 {
+            color: white;
+            font-size: 1.6rem;
+            letter-spacing: 1px;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: white;
+            margin: 0 5px;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 6px 12px;
+            border-radius: 40px;
+            transition: all 0.2s ease;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            background: #00d2ff;
+            color: #0a3d62;
+        }
+
+        .nav-links a.active {
+            background: #00d2ff;
+            color: #0a3d62;
+            box-shadow: 0 2px 8px rgba(0,210,255,0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #0f3b4c, #0a3d62);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Dashboard cards */
+        .dashboard {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            padding: 0 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.2rem 1.8rem;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card.highlight {
+            background: linear-gradient(145deg, #0a3d62, #0c4a6e);
+            color: white;
+        }
+
+        .card h3 {
+            font-weight: 500;
+            font-size: 1rem;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.3px;
+        }
+
+        .card p {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .positive {
+            color: #2c9a6e;
+            font-weight: 700;
+        }
+
+        .negative {
+            color: #d9534f;
+            font-weight: 700;
+        }
+
+        .card.highlight .positive, .card.highlight .negative {
+            color: #ffecb3;
+        }
+
+        /* Content sections */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .content h2 {
+            font-size: 1.7rem;
+            margin-bottom: 1.2rem;
+            border-left: 6px solid #00d2ff;
+            padding-left: 1rem;
+        }
+
+        /* Investment Plans Grid */
+        .plans {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .plan {
+            background: white;
+            border-radius: 2rem;
+            padding: 1.5rem;
+            width: 260px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.25s;
+            border: 1px solid #e9edf2;
+        }
+
+        .plan:hover {
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px -8px rgba(0,0,0,0.15);
+        }
+
+        .plan h3 {
+            font-size: 1.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan p {
+            margin: 0.4rem 0;
+            color: #2c3e50;
+        }
+
+        .plan button {
+            background: #0a3d62;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            margin-top: 1rem;
+            cursor: pointer;
+            width: 80%;
+            transition: 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .plan.premium {
+            border-top: 6px solid #00d2ff;
+        }
+        .plan.elite {
+            border-top: 6px solid #f5b042;
+            background: linear-gradient(white, #fff7e8);
+        }
+
+        .plan button:hover {
+            background: #00d2ff;
+            color: #0a3d62;
+            transform: scale(0.96);
+        }
+
+        /* ROI Calculator */
+        .roi-card {
+            background: white;
+            border-radius: 32px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            margin: 0.6rem 0;
+            border-radius: 60px;
+            border: 1px solid #cfdfed;
+            font-size: 1rem;
+            background: #fefefe;
+            transition: 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #00d2ff;
+            box-shadow: 0 0 0 3px rgba(0,210,255,0.2);
+        }
+
+        button.calc-btn {
+            background: #0a3d62;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        button.calc-btn:hover {
+            background: #00d2ff;
+            color: #1a2a3f;
+        }
+
+        #roiResult {
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-align: center;
+            background: #eef3fa;
+            padding: 0.8rem;
+            border-radius: 60px;
+        }
+
+        /* Transaction list */
+        .transaction {
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 0.8rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        /* Smart Portfolio Section */
+        .smart-portfolio {
+            background: white;
+            border-radius: 32px;
+            padding: 1.5rem;
+            margin-bottom: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .allocation-bar {
+            margin: 1rem 0;
+            background: #e2e8f0;
+            border-radius: 30px;
+            height: 28px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .alloc-starter { background: #2c7da0; width: 0%; transition: width 0.3s; }
+        .alloc-growth { background: #00d2ff; width: 0%; }
+        .alloc-elite { background: #e76f51; width: 0%; }
+
+        .legend {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin: 0.5rem 0;
+        }
+
+        .legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            width: 18px;
+            height: 18px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        button.smart-invest {
+            background: #00d2ff20;
+            border: 1px solid #00d2ff;
+            padding: 0.4rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            margin-left: 0.6rem;
+            cursor: pointer;
+        }
+
+        .withdraw-btn {
+            background: #e67e22;
+            border: none;
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            width: auto;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border-color: #eef2f7;
+        }
+        .flex-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        @media (max-width: 650px) {
+            .virginia-nav {
+                flex-direction: column;
+                text-align: center;
+            }
+            .card p { font-size: 1.4rem; }
+            .plan { width: 100%; max-width: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <body style="margin:0; font-family:Arial, sans-serif; background:#f4f6f9;">
+
+        <!-- NAVBAR -->
+        <div style="background:#0a3d62; padding:15px; display:flex; justify-content:space-between; align-items:center; color:white;">
+            <h1>Virginia Firm</h1>
+        
+            <div>
+                <a href="index.html" style="color:white; margin:10px;">Home</a>
+                <a href="about.html" style="color:white; margin:10px;">About</a>
+                <a href="services.html" style="color:white; margin:10px;">Loans</a>
+                <a href="savings.html" style="color:#00d2ff; margin:10px;">Savings</a>
+                <a href="dashboard.html" style="color:white; margin:10px;">Dashboard</a>
+                <a href="contact.html" style="color:white; margin:10px;">Contact</a>
+                <a href="login.html" style="color:white; margin:10px;">Login</a>
+                <a href="investment.html" style="color:white; margin: 10px;">Investments</a>
+            </div>
+        </div>
+        
+<!-- HERO SECTION -->
+<section class="hero">
+    <h1>Invest Smarter. Build Wealth.</h1>
+    <p>Unlock premium returns with Virginia Firm's smart investment ecosystem</p>
+</section>
+
+<!-- PORTFOLIO SUMMARY (dynamic updates) -->
+<section class="dashboard" id="dashboardStats">
+    <div class="card highlight">
+        <h3>💰 Total Invested</h3>
+        <p id="totalInvestedDisplay">M 0</p>
+    </div>
+    <div class="card">
+        <h3>📈 Total Profit</h3>
+        <p id="totalProfitDisplay" class="positive">M 0</p>
+    </div>
+    <div class="card">
+        <h3>📊 Active Plans</h3>
+        <p id="activePlansCount">0</p>
+    </div>
+</section>
+
+<!-- SMART ALLOCATION & PORTFOLIO BREAKDOWN (smart feature) -->
+<section class="content">
+    <div class="smart-portfolio">
+        <div class="flex-row">
+            
+            <h3>📌 My Investment Portfolio</h3>
+
+            <button class="smart-invest" id="autoBalanceBtn" onclick="autoBalancePortfolio()">⚖️ Smart Rebalance</button>
+        </div>
+        <div class="allocation-bar" id="allocationBar">
+            <div class="alloc-starter" id="allocStarterBar"></div>
+            <div class="alloc-growth" id="allocGrowthBar"></div>
+            <div class="alloc-elite" id="allocEliteBar"></div>
+        </div>
+        <div class="legend">
+            <span><i class="badge" style="background:#2c7da0;"></i> Starter Plan</span>
+            <span><i class="badge" style="background:#00d2ff;"></i> Growth Plan</span>
+            <span><i class="badge" style="background:#e76f51;"></i> Elite Plan</span>
+        </div>
+        <div class="flex-row" style="margin-top: 8px;">
+            <small>💡 Tip: Click "Smart Rebalance" to optimize diversification</small>
+            <button id="withdrawAllBtn" class="withdraw-btn" onclick="withdrawAllFunds()">💸 Withdraw All (sell)</button>
+        </div>
+    </div>
+</section>
+
+<!-- INVESTMENT PLANS with interactive smart investing (multi-product) -->
+<section class="content">
+    <h2>📦 Investment Products</h2>
+    <div class="plans" id="plansContainer">
+        <div class="plan" data-plan="starter">
+            <h3>🌱 Starter Plan</h3>
+            <p>10% Return (3 months)</p>
+            <p>Min: M 500</p>
+            <button onclick="investInPlan('starter')">Invest Now</button>
+        </div>
+        <div class="plan premium" data-plan="growth">
+            <h3>📈 Growth Plan</h3>
+            <p>25% Return (6 months)</p>
+            <p>Min: M 1,000</p>
+            <button onclick="investInPlan('growth')">Invest Now</button>
+        </div>
+        <div class="plan elite" data-plan="elite">
+            <h3>👑 Elite Plan</h3>
+            <p>40% Return (12 months)</p>
+            <p>Min: M 2,500</p>
+            <button onclick="investInPlan('elite')">Invest Now</button>
+        </div>
+    </div>
+</section>
+
+<!-- ROI CALCULATOR (enhanced smart) -->
+<section class="content">
+    <h2>🧮 Smart ROI Simulator</h2>
+    <div class="roi-card">
+        <input type="number" id="investAmount" placeholder="💰 Investment Amount (M)" value="1000">
+        <select id="investPlanSelect">
+            <option value="10">Starter Plan (10% return)</option>
+            <option value="25" selected>Growth Plan (25% return)</option>
+            <option value="40">Elite Plan (40% return)</option>
+        </select>
+        <input type="number" id="investMonths" placeholder="⏱️ Duration (months)" value="6">
+        <button class="calc-btn" onclick="calculateROI()">✨ Calculate Projected Profit</button>
+        <h3 id="roiResult">📊 Profit: M 0</h3>
+    </div>
+</section>
+
+<!-- INVESTMENT ACTIVITY (live transaction feed) -->
+<section class="content">
+    <h2>📋 Live Investment Activity</h2>
+    <div id="transactionHistory">
+        <div class="transaction"><span>✨ Welcome to Virginia Firm</span><span class="positive">Start investing</span></div>
+    </div>
+</section>
+
+<script>
+    // ------------------- SMART DATA LAYER -------------------
+    // User holds multiple investments per product (Starter, Growth, Elite)
+    let userHoldings = {
+        starter: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() },
+        growth: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() },
+        elite: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() }
+    };
+
+    // Fixed returns based on plan (full-term profit)
+    function getPlanRate(plan) {
+        if (plan === 'starter') return 10;
+        if (plan === 'growth') return 25;
+        if (plan === 'elite') return 40;
+        return 0;
+    }
+
+    function getPlanDurationMonths(plan) {
+        if (plan === 'starter') return 3;
+        if (plan === 'growth') return 6;
+        if (plan === 'elite') return 12;
+        return 3;
+    }
+
+    // Recalculate portfolio totals and update UI
+    function recalcPortfolio() {
+        let totalInvested = 0;
+        let totalProfit = 0;
+        let activeCount = 0;
+        for (let plan in userHoldings) {
+            let amt = userHoldings[plan].amount;
+            if (amt > 0) activeCount++;
+            totalInvested += amt;
+            totalProfit += userHoldings[plan].profitAccrued;
+        }
+        document.getElementById('totalInvestedDisplay').innerText = 'M ' + totalInvested.toLocaleString();
+        document.getElementById('totalProfitDisplay').innerHTML = '+M ' + totalProfit.toLocaleString();
+        document.getElementById('activePlansCount').innerText = activeCount;
+        
+        // Update allocation bars
+        let starterAmt = userHoldings.starter.amount;
+        let growthAmt = userHoldings.growth.amount;
+        let eliteAmt = userHoldings.elite.amount;
+        let total = starterAmt + growthAmt + eliteAmt;
+        if (total === 0) {
+            document.getElementById('allocStarterBar').style.width = '0%';
+            document.getElementById('allocGrowthBar').style.width = '0%';
+            document.getElementById('allocEliteBar').style.width = '0%';
+        } else {
+            document.getElementById('allocStarterBar').style.width = (starterAmt / total * 100) + '%';
+            document.getElementById('allocGrowthBar').style.width = (growthAmt / total * 100) + '%';
+            document.getElementById('allocEliteBar').style.width = (eliteAmt / total * 100) + '%';
+        }
+        window.totalPortfolioValue = totalInvested + totalProfit;
+    }
+
+    // Add transaction record
+    function addTransaction(text, amountClass, amountValue) {
+        const txDiv = document.createElement('div');
+        txDiv.className = 'transaction';
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+        txDiv.innerHTML = `<span>${timeStr} · ${text}</span><span class="${amountClass}">${amountValue}</span>`;
+        const historyContainer = document.getElementById('transactionHistory');
+        historyContainer.prepend(txDiv);
+        if (historyContainer.children.length > 8) {
+            historyContainer.removeChild(historyContainer.lastChild);
+        }
+    }
+
+    // Core function: invest in a specific product (multi-product investment)
+    function investInPlan(plan) {
+        let planName = plan === 'starter' ? 'Starter' : (plan === 'growth' ? 'Growth' : 'Elite');
+        let minAmount = plan === 'starter' ? 500 : (plan === 'growth' ? 1000 : 2500);
+        let amount = prompt(`💸 Invest in ${planName} Plan (Min: M ${minAmount})\nEnter amount in M (e.g., 1500):`);
+        if (amount === null) return;
+        let investAmount = parseFloat(amount);
+        if (isNaN(investAmount) || investAmount < minAmount) {
+            alert(`❌ Minimum investment for ${planName} plan is M ${minAmount}.`);
+            return;
+        }
+        let rate = getPlanRate(plan);
+        let durationMonths = getPlanDurationMonths(plan);
+        let profitEarned = investAmount * (rate / 100);
+        
+        userHoldings[plan].amount += investAmount;
+        userHoldings[plan].profitAccrued += profitEarned;
+        recalcPortfolio();
+        addTransaction(`Invested M ${investAmount} in ${planName} plan (${rate}% return)`, 'negative', `-M ${investAmount}`);
+        addTransaction(`Projected profit from ${planName} plan`, 'positive', `+M ${profitEarned.toFixed(2)}`);
+        alert(`✅ Success! Invested M ${investAmount} in ${planName} plan. Expected profit: M ${profitEarned.toFixed(2)} after ${durationMonths} months.`);
+    }
+
+    // ROI Calculator (smart)
+    function calculateROI() {
+        let amount = parseFloat(document.getElementById('investAmount').value);
+        let rate = parseFloat(document.getElementById('investPlanSelect').value);
+        let months = parseFloat(document.getElementById('investMonths').value);
+        if (isNaN(amount) || amount <= 0) {
+            alert("Please enter valid amount");
+            return;
+        }
+        if (isNaN(months) || months <= 0) months = 1;
+        let standardDuration = 12;
+        let profit = amount * (rate / 100) * (months / standardDuration);
+        document.getElementById('roiResult').innerHTML = `📈 Estimated Profit: M ${profit.toFixed(2)} (Total: M ${(amount + profit).toFixed(2)})`;
+    }
+
+    // Smart Rebalance: redistribute total portfolio equally among all 3 plans
+    function autoBalancePortfolio() {
+        let totalInvested = 0;
+        for (let p in userHoldings) {
+            totalInvested += userHoldings[p].amount;
+        }
+        if (totalInvested === 0) {
+            alert("No active investments yet. Please invest first to rebalance.");
+            return;
+        }
+        let equalShare = totalInvested / 3;
+        if (equalShare < 500) {
+            alert("Portfolio too small to rebalance across all three plans (minimum M500 each). Add more funds.");
+            return;
+        }
+        if (equalShare < 1000 && equalShare >= 500) {
+            if (confirm("Growth plan requires min M1000. Rebalance only Starter & Elite? (Growth will be set to 0)")) {
+                // custom rebalance: distribute only between starter and elite
+                let newStarter = totalInvested / 2;
+                let newElite = totalInvested / 2;
+                if (newStarter >= 500 && newElite >= 2500) {
+                    let oldProfit = { starter: userHoldings.starter.profitAccrued, growth: userHoldings.growth.profitAccrued, elite: userHoldings.elite.profitAccrued };
+                    userHoldings.starter.amount = newStarter;
+                    userHoldings.growth.amount = 0;
+                    userHoldings.elite.amount = newElite;
+                    userHoldings.starter.profitAccrued = oldProfit.starter;
+                    userHoldings.growth.profitAccrued = oldProfit.growth;
+                    userHoldings.elite.profitAccrued = oldProfit.elite;
+                    recalcPortfolio();
+                    addTransaction("⚖️ Smart rebalance: redistributed to Starter & Elite plans", "positive", "🔄 Adjusted");
+                    alert("Portfolio rebalanced between Starter & Elite (Growth skipped due to min limit)");
+                } else { alert("Minimum requirements not met for Starter (500) or Elite (2500)."); }
+                return;
+            } else return;
+        }
+        if (equalShare < 2500 && equalShare >= 1000) {
+            alert("Elite plan requires min M2500. Increase total investment for full rebalance.");
+            return;
+        }
+        // full rebalance
+        let oldProfit = { starter: userHoldings.starter.profitAccrued, growth: userHoldings.growth.profitAccrued, elite: userHoldings.elite.profitAccrued };
+        userHoldings.starter.amount = equalShare;
+        userHoldings.growth.amount = equalShare;
+        userHoldings.elite.amount = equalShare;
+        userHoldings.starter.profitAccrued = oldProfit.starter;
+        userHoldings.growth.profitAccrued = oldProfit.growth;
+        userHoldings.elite.profitAccrued = oldProfit.elite;
+        recalcPortfolio();
+        addTransaction("⚖️ Smart rebalance: equal allocation across Starter/Growth/Elite", "positive", "🔄 Rebalanced");
+        alert("✅ Portfolio rebalanced equally among all three plans!");
+    }
+
+    // Withdraw all funds: liquidate entire portfolio (principal + profit)
+    function withdrawAllFunds() {
+        let totalPrincipal = 0;
+        let totalProfitGlobal = 0;
+        for (let p in userHoldings) {
+            totalPrincipal += userHoldings[p].amount;
+            totalProfitGlobal += userHoldings[p].profitAccrued;
+        }
+        if (totalPrincipal === 0 && totalProfitGlobal === 0) {
+            alert("No investments to withdraw.");
+            return;
+        }
+        let totalReturn = totalPrincipal + totalProfitGlobal;
+        if (confirm(`You are about to withdraw M ${totalReturn.toFixed(2)} (Principal: M ${totalPrincipal}, Profit: M ${totalProfitGlobal}). This will close all positions. Proceed?`)) {
+            userHoldings = {
+                starter: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() },
+                growth: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() },
+                elite: { amount: 0, profitAccrued: 0, lastUpdate: Date.now() }
+            };
+            recalcPortfolio();
+            addTransaction(`💸 Full withdrawal · Total returned M ${totalReturn.toFixed(2)}`, 'positive', `+M ${totalReturn.toFixed(2)}`);
+            alert(`Withdrawal successful! Received M ${totalReturn.toFixed(2)}. Thank you for investing with Virginia Firm.`);
+        }
+    }
+
+    // Demo initial data to showcase smart features (attractive but not overwhelming)
+    function initDemoData() {
+        if (userHoldings.starter.amount === 0 && userHoldings.growth.amount === 0 && userHoldings.elite.amount === 0) {
+            userHoldings.starter.amount = 2000;
+            userHoldings.starter.profitAccrued = 200;
+            userHoldings.growth.amount = 4000;
+            userHoldings.growth.profitAccrued = 1000;
+            userHoldings.elite.amount = 5000;
+            userHoldings.elite.profitAccrued = 2000;
+            recalcPortfolio();
+            addTransaction("📌 Demo portfolio loaded: Starter + Growth + Elite", "positive", "Welcome!");
+            addTransaction("Starter Plan Profit (10%)", "positive", "+M200");
+            addTransaction("Growth Plan Profit (25%)", "positive", "+M1000");
+            addTransaction("Elite Plan Profit (40%)", "positive", "+M2000");
+        }
+    }
+
+    // For navigation links: provide smooth feedback (since it's a single demo page)
+    const allLinks = document.querySelectorAll('.nav-links a');
+    allLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            if (this.getAttribute('href') !== 'investment.html') {
+                e.preventDefault();
+                alert(`✨ Virginia Firm - ${this.innerText} section coming soon. You are currently on the Smart Investment Hub.`);
+            }
+        });
+    });
+
+    // expose globally
+    window.calculateROI = calculateROI;
+    window.investInPlan = investInPlan;
+    window.autoBalancePortfolio = autoBalancePortfolio;
+    window.withdrawAllFunds = withdrawAllFunds;
+
+    // initialize
+    initDemoData();
+    recalcPortfolio();
+</script>
+</body>
+</html>
+```
